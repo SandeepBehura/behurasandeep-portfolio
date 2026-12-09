@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Sandeep Behura, full stack Java developer in India. Websites, backends, APIs and databases for small businesses and startups.">
+<meta name="description" content="Sandeep Behura, full stack developer and robotics and drone trainer in India. Java, React, Node.js, machine learning, ArduPilot.">
 <meta property="og:title" content="Sandeep Behura | Full Stack Developer">
-<meta property="og:description" content="I build websites that help businesses grow. Websites, backends, APIs and databases.">
+<meta property="og:description" content="Full stack developer with two years of robotics and drone experience. Projects, experience and contact.">
 <meta property="og:type" content="website">
 <style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Sandeep Behura Portfolio</title>
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one long page over a fixed canvas. The canvas particles regroup into a new shape for every section (drift, grid, rows, wave, clusters, ring, line, spiral, diagonals, circle) so the background changes as you scroll. A left rail tracks sections. */
+/* Layout: one long page over a fixed canvas whose particles regroup into a new shape per section. A quiet two-word switch in the hero (Opportunities / Freelance) swaps the headline, calls to action and the services block, so one page serves recruiters and clients. */
 :root{
   --bg:#EDF1F2;
   --surface:#F8FAFA;
@@ -46,6 +46,7 @@ body{
   padding-right:max(16px,env(safe-area-inset-right,0px));
   overflow-x:hidden;
 }
+body[data-mode="hire"] [data-m="work"],body[data-mode="work"] [data-m="hire"]{display:none!important}
 a{color:var(--teal)}
 :focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:4px}
 h1,h2,h3{font-family:var(--f-display);line-height:1.05;margin:0;text-wrap:balance}
@@ -68,22 +69,26 @@ p{margin:0}
 }
 
 /* hero */
-.hero{padding-block:clamp(48px,9vw,110px) clamp(40px,6vw,72px)}
-.hero .mono{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
-.hero .mono span+span::before{content:"/";margin-right:.8rem;color:var(--line)}
+.hero{padding-block:clamp(40px,8vw,100px) clamp(40px,6vw,72px)}
+.topline{display:flex;gap:.8rem 1.4rem;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.topline .who{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
 .live{display:inline-flex;align-items:center;gap:.5rem}
 .live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
-.hero h1{font-size:clamp(2.7rem,9vw,6.4rem);font-weight:800;letter-spacing:-.035em;margin-top:1.2rem}
-.hero h1 .l2{display:block;color:transparent;-webkit-text-stroke:2px var(--ink);transform:translateX(var(--sx,0px))}
-.role{margin-top:1.6rem;font-family:var(--f-display);font-size:clamp(1.2rem,2.8vw,1.8rem);font-weight:500}
+.mode{display:inline-flex;gap:1rem}
+.mode button{font:500 .78rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:.2rem 0;cursor:pointer}
+.mode button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.hero h1{font-size:clamp(2.6rem,8.6vw,6rem);font-weight:800;letter-spacing:-.035em;margin-top:1.4rem}
+.hero h1 .l2{display:block;color:var(--teal);transform:translateX(var(--sx,0px))}
+.role{margin-top:1.6rem;font-family:var(--f-display);font-size:clamp(1.15rem,2.6vw,1.65rem);font-weight:500}
 .role b{color:var(--teal);font-weight:700;display:inline-block;min-width:1ch}
-.lede{margin-top:1.1rem;max-width:62ch;color:var(--muted);font-size:1.08rem}
+.lede{margin-top:1.1rem;max-width:64ch;color:var(--muted);font-size:1.08rem}
 .cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.8rem}
 .btn{font:500 .95rem var(--f-body);border:1.5px solid var(--ink);color:var(--ink);background:transparent;padding:.7rem 1.2rem;border-radius:999px;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,color .2s;display:inline-block}
 .btn:hover{transform:translateY(-2px)}
 .btn.fill{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
 .btn:not(.fill):hover{background:var(--ink);color:var(--bg)}
+.btn.sm{padding:.4rem .9rem;font-size:.85rem}
 .scrollcue{margin-top:2.4rem;display:flex;align-items:center;gap:.8rem}
 .scrollcue i{display:block;width:2px;height:38px;background:var(--line);position:relative;overflow:hidden}
 .scrollcue i::after{content:"";position:absolute;left:0;top:-14px;width:2px;height:14px;background:var(--accent);animation:drop 1.6s ease-in-out infinite}
@@ -118,11 +123,13 @@ section{padding-block:clamp(56px,9vw,110px)}
 .proj ul{margin:0;padding:0;list-style:none;display:grid;gap:.8rem;align-content:start}
 .proj li{padding-left:1.2rem;position:relative}
 .proj li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:7px;background:var(--accent);border-radius:2px}
+.proj .go{margin-top:1.2rem}
 .tags{display:flex;flex-wrap:wrap;gap:.4rem}
-.chip{font-family:var(--f-mono);font-size:.85rem;padding:.35rem .75rem;border:1.5px solid var(--line);border-radius:6px;background:var(--surface);transition:border-color .2s,transform .2s}
-.chip:hover{border-color:var(--teal);transform:translateY(-2px)}
+.chip{font-family:var(--f-mono);font-size:.85rem;padding:.35rem .75rem;border:1.5px solid var(--line);border-radius:6px;background:var(--surface);transition:border-color .2s,transform .2s;color:var(--ink);text-decoration:none;display:inline-block}
+a.chip:hover,.chip:hover{border-color:var(--teal);transform:translateY(-2px)}
 .tags .chip{font-size:.75rem;padding:.2rem .6rem}
 .proj .l,.proj .r{min-width:0}
+.more{margin-top:2.4rem;display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
 
 /* process */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;position:relative}
@@ -193,13 +200,14 @@ section{padding-block:clamp(56px,9vw,110px)}
 
 /* contact */
 .contact{background:var(--ink);color:var(--bg);border-radius:20px;padding:clamp(24px,6vw,72px);margin-bottom:clamp(40px,6vw,80px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,56px)}
-.contact>div{min-width:0}
+.contact>div,.contact>form{min-width:0}
 .contact h2{font-size:clamp(2.2rem,6.5vw,4.6rem);font-weight:800;letter-spacing:-.03em}
 .contact h2 em{font-style:normal;color:var(--accent)}
 .contact .mono{color:var(--bg);opacity:.7}
 .cl{display:grid;gap:.9rem;margin-top:2rem}
 .cr{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid rgba(128,160,170,.45);padding-top:.9rem}
-.cr span:first-child{overflow-wrap:anywhere;min-width:0}
+.cr span:first-child,.cr a{overflow-wrap:anywhere;min-width:0}
+.cr a{color:var(--bg)}
 .cp{font:500 .85rem var(--f-mono);background:transparent;color:var(--bg);border:1.5px solid var(--bg);border-radius:999px;padding:.35rem .9rem;cursor:pointer}
 .cp:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .brief{display:grid;gap:.8rem;align-content:start}
@@ -212,6 +220,10 @@ section{padding-block:clamp(56px,9vw,110px)}
 .brief .btn.fill{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .brief .btn:not(.fill):hover{background:var(--bg);color:var(--ink)}
 .note{font-size:.85rem;opacity:.7}
+.seek{align-content:start;display:grid;gap:1rem}
+.seek p{font-size:1.1rem;opacity:.9}
+.seek .btn{border-color:var(--bg);color:var(--bg);justify-self:start}
+.seek .btn:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 footer{padding-bottom:40px;color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
 /* reveal: only applied by script to elements below the first screen */
@@ -230,7 +242,6 @@ footer{padding-bottom:40px;color:var(--muted);font-size:.85rem;display:flex;just
   .ed{grid-template-columns:1fr auto}
   .ed .yr{grid-column:1/-1;order:-1}
   .proj{position:relative;top:auto}
-  .hero h1 .l2{-webkit-text-stroke-width:1.5px}
 }
 @media (max-width:480px){.steps{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){
@@ -247,10 +258,10 @@ footer{padding-bottom:40px;color:var(--muted);font-size:.85rem;display:flex;just
 <div class="bar" aria-hidden="true"><i></i></div>
 <nav class="rail" aria-label="Sections" id="rail">
   <a href="#top" class="on">Intro</a>
-  <a href="#services">Services</a>
+  <a href="#services" data-m="work">Services</a>
   <a href="#work">Work</a>
-  <a href="#process">Process</a>
-  <a href="#pricing">Pricing</a>
+  <a href="#process" data-m="work">Process</a>
+  <a href="#pricing" data-m="work">Pricing</a>
   <a href="#about">About</a>
   <a href="#experience">Experience</a>
   <a href="#wins">Wins</a>
@@ -260,13 +271,27 @@ footer{padding-bottom:40px;color:var(--muted);font-size:.85rem;display:flex;just
 
 <div class="wrap" id="top">
   <header class="hero">
-    <p class="mono"><span class="live">Taking on projects</span><span>Sandeep Behura</span><span>India</span></p>
-    <h1><span class="l1">I build websites</span><span class="l2" id="l2">that help businesses grow.</span></h1>
-    <p class="role">Full stack developer. I also build <b id="rot">backends and APIs</b></p>
-    <p class="lede">Responsive websites for small businesses and startups, backed by real databases and APIs when you need more than a brochure. I'm currently working at SkyFi Labs and take on a small number of freelance projects.</p>
+    <div class="topline">
+      <p class="mono who"><span class="live"><span>Robotics and drone trainer at Playtolabs</span></span><span>Sandeep Behura</span><span>India</span></p>
+      <div class="mode" role="tablist" aria-label="Viewing as">
+        <button type="button" role="tab" id="m-hire" aria-selected="true">Profile</button>
+        <button type="button" role="tab" id="m-work" aria-selected="false">Work with me</button>
+      </div>
+    </div>
+    <h1>
+      <span class="l1" data-m="hire">Full stack developer</span><span class="l2" data-m="hire" id="l2h">from database to interface.</span>
+      <span class="l1" data-m="work">I build websites</span><span class="l2" data-m="work" id="l2w">that help businesses grow.</span>
+    </h1>
+    <p class="role" data-m="hire">Java and React developer. Two years training robotics and drones. <b id="rot">Published researcher.</b></p>
+    <p class="role" data-m="work">Websites, plus the <b id="rot2">backends and APIs</b> behind them.</p>
+    <p class="lede" data-m="hire">B.Tech Computer Science graduate (April 2026) with a Java full stack foundation, two years of hands-on experience training and building robotics and drone systems, internships in machine learning and AI, and a published research paper. I currently work as a Robotics and Drone Trainer at Playtolabs, where I train learners and mentor project builds.</p>
+    <p class="lede" data-m="work">Responsive websites for small businesses, startups and coaching institutes, backed by real databases and APIs when you need more than a brochure. I train robotics and drones at Playtolabs and build websites for clients alongside.</p>
     <div class="cta">
-      <a class="btn fill" href="#contact">Start a project</a>
-      <a class="btn" href="#work">Explore my work</a>
+      <a class="btn fill" href="#work" data-m="hire">View my projects</a>
+      <a class="btn fill" href="#contact" data-m="work">Start a project</a>
+      <a class="btn" href="#contact" data-m="hire">Contact me</a>
+      <a class="btn" href="#work" data-m="work">See my work</a>
+      <a class="btn" href="https://github.com/SandeepBehura" target="_blank" rel="noopener">GitHub</a>
     </div>
     <div class="scrollcue"><i></i><span class="mono">Scroll to explore</span></div>
   </header>
@@ -275,9 +300,9 @@ footer{padding-bottom:40px;color:var(--muted);font-size:.85rem;display:flex;just
 <div class="ticker" aria-hidden="true"><div id="tk"></div></div>
 
 <main class="wrap">
-  <section id="services">
+  <section id="services" data-m="work">
     <div class="sh" data-r><h2>What I build</h2><span class="mono">Services</span></div>
-    <p class="intro" data-r>From a one page site to a full web app with its own database. Pick what fits, or describe the problem and we'll shape it together.</p>
+    <p class="intro" data-r>From a single page to a full web app with its own database. Pick what fits, or describe the problem and we'll shape it together.</p>
     <div class="svc">
       <div class="sv" data-r><span class="kind">Web</span><h3>Business websites</h3><p>Clear, responsive sites for small businesses and startups.</p></div>
       <div class="sv" data-r><span class="kind">Web</span><h3>Landing pages</h3><p>One focused page built to turn visitors into enquiries.</p></div>
@@ -285,7 +310,7 @@ footer{padding-bottom:40px;color:var(--muted);font-size:.85rem;display:flex;just
       <div class="sv" data-r><span class="kind">Web</span><h3>Coaching institute websites</h3><p>Courses, batches and student enquiries in one place.</p></div>
       <div class="sv" data-r><span class="kind">Web</span><h3>Website redesigns</h3><p>Refresh an old site without losing what already works.</p></div>
       <div class="sv hl" data-r><span class="kind be">Backend</span><h3>Backend and APIs</h3><p>REST APIs in Java or Node.js that your site or app can rely on.</p></div>
-      <div class="sv hl" data-r><span class="kind be">Data</span><h3>Databases</h3><p>MySQL or MongoDB schemas designed around how your data is actually used.</p></div>
+      <div class="sv hl" data-r><span class="kind be">Data</span><h3>Databases</h3><p>MySQL or MongoDB schemas designed around how your data is used.</p></div>
       <div class="sv hl" data-r><span class="kind be">Full stack</span><h3>Web apps</h3><p>A React front end connected to a real backend and database, like EduSync Pro below.</p></div>
     </div>
   </section>
@@ -296,75 +321,131 @@ footer{padding-bottom:40px;color:var(--muted);font-size:.85rem;display:flex;just
       <article class="proj" style="--i:0">
         <div class="l">
           <span class="mono">Nov 2025 to Apr 2026</span>
-          <h3>EduSync Pro WebApp</h3>
+          <h3>EduSync Pro</h3>
           <div class="tags"><span class="chip">React.js</span><span class="chip">Node.js</span><span class="chip">MongoDB</span><span class="chip">CSS</span></div>
         </div>
-        <ul class="r">
-          <li>Full stack education management system that streamlines student records, attendance tracking and academic administration.</li>
-          <li>Responsive design so the app works comfortably on phones, tablets and desktops.</li>
-        </ul>
+        <div class="r">
+          <ul><li>Designed and built a full stack education management system covering student records, attendance tracking and academic administration.</li><li>Responsive interface that works across phones, tablets and desktops.</li></ul>
+          <a class="btn sm go" href="https://github.com/SandeepBehura/edusync-pro" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
       </article>
       <article class="proj" style="--i:1">
+        <div class="l">
+          <span class="mono">2025</span>
+          <h3>GestureWing</h3>
+          <div class="tags"><span class="chip">Python</span><span class="chip">OpenCV</span><span class="chip">ArduPilot</span><span class="chip">Pixhawk</span></div>
+        </div>
+        <div class="r">
+          <ul><li>Built a drone controlled entirely by hand gestures, using computer vision to recognize gestures and translate them into real-time flight commands.</li><li>Integrated a Pixhawk flight controller with a Python control layer for responsive, safe manoeuvres.</li></ul>
+        </div>
+      </article>
+      <article class="proj" style="--i:2">
+        <div class="l">
+          <span class="mono">2025</span>
+          <h3>AgriScout</h3>
+          <div class="tags"><span class="chip">Python</span><span class="chip">ML</span><span class="chip">Mission Planner</span></div>
+        </div>
+        <div class="r">
+          <ul><li>Developed an SIH-themed autonomous agricultural drone that flies planned survey missions and maps crop health from aerial imagery for precision farming.</li><li>Applied machine learning to flag stressed crop zones, supporting targeted irrigation and input use.</li></ul>
+        </div>
+      </article>
+      <article class="proj" style="--i:3">
+        <div class="l">
+          <span class="mono">2025</span>
+          <h3>AquaGuard</h3>
+          <div class="tags"><span class="chip">IoT</span><span class="chip">Python</span><span class="chip">ArduPilot</span></div>
+        </div>
+        <div class="r">
+          <ul><li>Designed an SIH and WaterTech themed drone platform that carries sensors over water bodies to collect real-time quality parameters in hard-to-reach areas.</li><li>Combined aerial telemetry and sensor analytics on a live dashboard to support water management decisions.</li></ul>
+        </div>
+      </article>
+      <article class="proj" style="--i:4">
+        <div class="l">
+          <span class="mono">2024 to 2026</span>
+          <h3>Robotics builds</h3>
+          <div class="tags"><span class="chip">Arduino</span><span class="chip">Raspberry Pi</span><span class="chip">Python</span></div>
+        </div>
+        <div class="r">
+          <ul><li>Built a servo-driven robotic arm, a walking biped robot and a camera-equipped surveillance robot with remote control and live video streaming.</li></ul>
+        </div>
+      </article>
+      <article class="proj" style="--i:5">
         <div class="l">
           <span class="mono">Apr 2025</span>
           <h3>HandSolve AI</h3>
           <div class="tags"><span class="chip">Streamlit</span><span class="chip">Computer Vision</span><span class="chip">OCR</span></div>
         </div>
-        <ul class="r">
-          <li>Handwritten maths expression solver that converts handwritten input into digital form and returns step by step solutions.</li>
-          <li>Applied OCR concepts and machine learning techniques to improve recognition accuracy and automate problem solving.</li>
-        </ul>
+        <div class="r">
+          <ul><li>Built a handwritten maths expression solver that converts handwritten input into digital form and returns step by step solutions.</li><li>Applied OCR and machine learning techniques to improve recognition accuracy and automate problem solving.</li></ul>
+          <a class="btn sm go" href="https://github.com/SandeepBehura/handsolve-ai" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
       </article>
-      <article class="proj" style="--i:2">
+      <article class="proj" style="--i:6">
+        <div class="l">
+          <span class="mono">Accessibility</span>
+          <h3>Voice Sign Connect</h3>
+          <div class="tags"><span class="chip">Speech recognition</span><span class="chip">Gesture processing</span><span class="chip">Node.js</span></div>
+        </div>
+        <div class="r">
+          <ul><li>AI powered web application that bridges communication gaps through voice and sign based interaction.</li><li>Designed around accessibility and inclusivity, with a web based interface.</li></ul>
+          <a class="btn sm go" href="https://github.com/SandeepBehura/Voice-Sign-Connect" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+      </article>
+      <article class="proj" style="--i:7">
         <div class="l">
           <span class="mono">Aug 2024</span>
-          <h3>AquaSense WebApp</h3>
+          <h3>AquaSense</h3>
           <div class="tags"><span class="chip">IoT</span><span class="chip">Python</span><span class="chip">Streamlit</span></div>
         </div>
-        <ul class="r">
-          <li>Smart water quality monitoring system with real time parameter tracking.</li>
-          <li>Sensor based analytics that support better water management and monitoring.</li>
-        </ul>
+        <div class="r">
+          <ul><li>Developed a smart water quality monitoring system with real time parameter tracking.</li><li>Added sensor based analytics to support better water management and monitoring.</li></ul>
+          <a class="btn sm go" href="https://github.com/SandeepBehura/aquasense-dashboard" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
       </article>
-      <article class="proj" style="--i:3">
+      <article class="proj" style="--i:8">
         <div class="l">
           <span class="mono">Jan 2024</span>
           <h3>Crop Growth Monitoring</h3>
           <div class="tags"><span class="chip">Python</span><span class="chip">ML</span><span class="chip">ARIMA</span></div>
         </div>
-        <ul class="r">
-          <li>Crop monitoring and prediction system built with machine learning, deep learning and time series forecasting.</li>
-          <li>Adaptive styling keeps the experience consistent across desktop, tablet and mobile.</li>
-        </ul>
+        <div class="r">
+          <ul><li>Built a crop monitoring and prediction system using machine learning, deep learning and time series forecasting.</li><li>Applied ARIMA forecasting to image and sensor data to support yield estimation and monitoring.</li></ul>
+        </div>
       </article>
+    </div>
+    <div class="more" data-r>
+      <span class="mono">More on GitHub</span>
+      <a class="chip" href="https://github.com/SandeepBehura/paper-harvest" target="_blank" rel="noopener">paper-harvest</a>
+      <a class="chip" href="https://github.com/SandeepBehura/ecofootprint-tracker" target="_blank" rel="noopener">ecofootprint-tracker</a>
+      <a class="chip" href="https://github.com/SandeepBehura" target="_blank" rel="noopener">All repositories</a>
     </div>
   </section>
 
-  <section id="process">
+  <section id="process" data-m="work">
     <div class="sh" data-r><h2>How we work</h2><span class="mono">Four steps</span></div>
     <div class="steps" id="steps">
       <div class="st" data-r><h3>Brief</h3><p>You tell me what the site or app has to do and who it is for.</p></div>
-      <div class="st" data-r><h3>Plan</h3><p>I outline pages, data and features, and we agree the scope and price.</p></div>
+      <div class="st" data-r><h3>Plan</h3><p>I outline pages, data and features, and we agree scope and price.</p></div>
       <div class="st" data-r><h3>Build</h3><p>Front end, backend and database built together, with progress you can see.</p></div>
-      <div class="st" data-r><h3>Launch</h3><p>Testing on phone and desktop, then going live and handing it over.</p></div>
+      <div class="st" data-r><h3>Launch</h3><p>You review the result, then it goes live.</p></div>
     </div>
   </section>
 
-  <section id="pricing">
+  <section id="pricing" data-m="work">
     <div class="sh" data-r><h2>Pricing</h2><span class="mono">Three ways to start</span></div>
     <p class="intro" data-r>Every project is quoted after a short conversation, so you pay for what you actually need.</p>
     <div class="tiers">
       <div class="tier" data-r>
         <span class="mono">For a single offer or event</span>
         <h3>Landing page</h3>
-        <ul><li>One responsive page</li><li>Clear call to action</li><li>Fast loading on mobile</li></ul>
+        <ul><li>One responsive page</li><li>Focused on a single action</li><li>Built around your content</li></ul>
         <p class="price">Quote after a short call</p>
         <button class="btn" type="button" data-svc="Landing page">Start with this</button>
       </div>
       <div class="tier pop" data-r>
         <span class="mono">For small businesses</span>
         <h3>Business website</h3>
-        <ul><li>Several pages: services, about, contact</li><li>Responsive on every screen</li><li>Page titles and descriptions set up</li></ul>
+        <ul><li>Several responsive pages</li><li>Services, about and contact</li><li>Built around your content</li></ul>
         <p class="price">Quote after a short call</p>
         <button class="btn" type="button" data-svc="Business website">Start with this</button>
       </div>
@@ -379,16 +460,17 @@ footer{padding-bottom:40px;color:var(--muted);font-size:.85rem;display:flex;just
   </section>
 
   <section id="about">
-    <div class="sh" data-r><h2>About</h2><span class="mono">Who you'd work with</span></div>
+    <div class="sh" data-r><h2>About</h2><span class="mono">Background</span></div>
     <div class="about" data-r>
       <div>
-        <p>I'm a software developer who builds practical products and says what I can and can't do. You get direct communication and no inflated promises.</p>
-        <p>I studied Computer Science, have interned in full stack development, machine learning and AI, and I'm a published researcher. Right now I'm working at SkyFi Labs and finishing my Java Full Stack training.</p>
+        <p>I'm a Computer Science graduate who builds practical software and explains clearly what it does and doesn't do. My work spans full stack web development, machine learning, NLP, computer vision, and robotics and drone systems.</p>
+        <p>I have spent two years at Playtolabs training learners in robotics and drones, from drone assembly and flight controller setup to aerial mapping and agricultural applications. I am still at Playtolabs, now training learners and mentoring project builds. I have also completed Java Full Stack training and have a published research paper.</p>
       </div>
       <ul class="facts">
         <li><span class="mono">Based in</span><span>India</span></li>
+        <li><span class="mono">Graduated</span><span>15 April 2026</span></li>
+        <li><span class="mono">Experience</span><span>2 years, robotics and drones</span></li>
         <li><span class="mono">Focus</span><span>Java and web</span></li>
-        <li><span class="mono">Also</span><span>ML, NLP, Vision</span></li>
         <li><span class="mono">Published</span><span>MDPI EDP Proceedings</span></li>
       </ul>
     </div>
@@ -397,8 +479,9 @@ footer{padding-bottom:40px;color:var(--muted);font-size:.85rem;display:flex;just
       <div class="sk" data-r><span class="mono">Frontend</span><div class="chips"><span class="chip">React.js</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Tailwind CSS</span><span class="chip">Bootstrap</span></div></div>
       <div class="sk" data-r><span class="mono">Backend</span><div class="chips"><span class="chip">Java</span><span class="chip">REST APIs</span><span class="chip">Node.js</span></div></div>
       <div class="sk" data-r><span class="mono">Databases</span><div class="chips"><span class="chip">MySQL</span><span class="chip">MongoDB</span></div></div>
-      <div class="sk" data-r><span class="mono">Dev tools</span><div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span><span class="chip">Eclipse</span><span class="chip">Jupyter Notebook</span><span class="chip">n8n</span></div></div>
-      <div class="sk" data-r><span class="mono">AI / ML</span><div class="chips"><span class="chip">TensorFlow</span><span class="chip">Scikit-Learn</span><span class="chip">Hugging Face</span><span class="chip">ChatGPT</span><span class="chip">Gemini AI</span></div></div>
+      <div class="sk" data-r><span class="mono">Dev tools</span><div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span><span class="chip">Eclipse</span><span class="chip">Jupyter Notebook</span><span class="chip">AWS</span><span class="chip">n8n</span></div></div>
+      <div class="sk" data-r><span class="mono">AI / ML</span><div class="chips"><span class="chip">TensorFlow</span><span class="chip">Scikit-Learn</span><span class="chip">Hugging Face</span><span class="chip">OpenCV</span><span class="chip">ChatGPT</span><span class="chip">Gemini AI</span></div></div>
+      <div class="sk" data-r><span class="mono">Robotics and drones</span><div class="chips"><span class="chip">ArduPilot</span><span class="chip">Mission Planner</span><span class="chip">Pixhawk</span><span class="chip">Arduino</span><span class="chip">Raspberry Pi</span><span class="chip">Drone assembly and piloting</span><span class="chip">Aerial mapping</span><span class="chip">Agricultural drones</span><span class="chip">Python drone programming</span></div></div>
     </div>
   </section>
 
@@ -406,9 +489,24 @@ footer{padding-bottom:40px;color:var(--muted);font-size:.85rem;display:flex;just
     <div class="sh" data-r><h2>Experience</h2><span class="mono">Work and internships</span></div>
     <div class="tl" id="tl">
       <div class="job" data-r>
-        <span class="mono">Present</span>
-        <h3>SkyFi Labs</h3>
-        <p class="org">Currently working here</p>
+        <span class="mono">Apr 2025 to Present</span>
+        <h3>Robotics and Drone Trainer (Full time)</h3>
+        <p class="org">Playtolabs</p>
+        <ul>
+          <li>Designed and delivered hands on training in robotics and UAV technology, covering drone assembly, flight controller configuration, calibration, piloting, aerial mapping and agricultural applications.</li>
+          <li>Mentored students through end to end builds of a gesture controlled drone, robotic arm, biped robot and surveillance robot, guiding mechanical design, electronics and Python programming.</li>
+          <li>Taught embedded programming and autonomous flight using Arduino, Raspberry Pi, ArduPilot and Mission Planner, including waypoint missions and failsafe setup.</li>
+          <li>Prepared lab curriculum, project kits and assessments, and supported learners through demonstrations, troubleshooting and project showcases.</li>
+        </ul>
+      </div>
+      <div class="job" data-r>
+        <span class="mono">21 Sep 2024 to Mar 2025</span>
+        <h3>Robotics and Drone Trainer Intern</h3>
+        <p class="org">Playtolabs, selected through a campus opportunity</p>
+        <ul>
+          <li>Trained in drone and robotics workshops and assisted senior trainers in running practical lab sessions.</li>
+          <li>Built and tested prototype robotics and drone systems, laying the groundwork for the full time trainer role.</li>
+        </ul>
       </div>
       <div class="job" data-r>
         <span class="mono">Jan 2024 to Apr 2024</span>
@@ -423,7 +521,7 @@ footer{padding-bottom:40px;color:var(--muted);font-size:.85rem;display:flex;just
       <div class="job" data-r>
         <span class="mono">May 2023 to Sep 2023</span>
         <h3>AI / Software Development Intern</h3>
-        <p class="org">Weissenaire, IIT Bhubaneswar</p>
+        <p class="org">Wissenaire, IIT Bhubaneswar</p>
         <ul>
           <li>Built a voice controlled virtual assistant for task automation and information retrieval.</li>
           <li>Created a speech recognition module that sends emails through voice commands.</li>
@@ -434,15 +532,16 @@ footer{padding-bottom:40px;color:var(--muted);font-size:.85rem;display:flex;just
   </section>
 
   <section id="wins">
-    <div class="sh" data-r><h2>Wins</h2><span class="mono">Hackathons and credentials</span></div>
+    <div class="sh" data-r><h2>Wins</h2><span class="mono">Hackathons and research</span></div>
     <div class="ach">
-      <div class="card" data-r><div class="big"><span class="ct" data-to="3">3</span></div><h3>Hackathon podiums</h3><p>Runner's Up and Second Runner's Up at Smart India Hackathon (2024, 2025), plus Runner's Up at WaterTech Hackathon (2025).</p></div>
-      <div class="card" data-r><div class="big">1</div><h3>Published research paper</h3><p>Published in EDP Proceedings by MDPI International.</p></div>
-      <div class="card" data-r><div class="big">RU</div><h3>WaterTech Hackathon</h3><p>Runner's Up, August 2025.</p></div>
+      <div class="card" data-r><div class="big"><span class="ct" data-to="2">2</span></div><h3>Smart India Hackathon</h3><p>Runner's Up (November 2024) and Second Runner's Up (October 2025).</p></div>
+      <div class="card" data-r><div class="big"><span class="ct" data-to="1">1</span></div><h3>WaterTech Hackathon</h3><p>Runner's Up, August 2025.</p></div>
+      <div class="card" data-r><div class="big"><span class="ct" data-to="1">1</span></div><h3>Published research paper</h3><p>EDP Proceedings, MDPI International.</p></div>
     </div>
     <div class="certs">
+      <div class="cert" data-r><span>Drone Technology Certification (online)</span><span>Skyfi Labs</span></div>
       <div class="cert" data-r><span>Certificate of Completion, Machine Learning</span><span>Deloitte</span></div>
-      <div class="cert" data-r><span>Certificate of Excellence, Artificial Intelligence</span><span>IIT Bhubaneswar</span></div>
+      <div class="cert" data-r><span>Certificate of Excellence, Artificial Intelligence</span><span>Wissenaire, IIT Bhubaneswar</span></div>
       <div class="cert" data-r><span>Publication Certificate, EDP Proceedings</span><span>MDPI International</span></div>
     </div>
   </section>
@@ -450,24 +549,30 @@ footer{padding-bottom:40px;color:var(--muted);font-size:.85rem;display:flex;just
   <section id="education">
     <div class="sh" data-r><h2>Education</h2><span class="mono">Where I studied</span></div>
     <div class="edu">
-      <div class="ed" data-r><span class="mono yr">2022 to 2026</span><div><h3>Gandhi Institute of Engineering and Technology</h3><p>Bachelor of Technology, Computer Science</p></div><span class="sc">8/10</span></div>
+      <div class="ed" data-r><span class="mono yr">2022 to Apr 2026</span><div><h3>Gandhi Institute of Engineering and Technology</h3><p>Bachelor of Technology, Computer Science. Graduated 15 April 2026.</p></div><span class="sc">8/10</span></div>
       <div class="ed" data-r><span class="mono yr">2020 to 2022</span><div><h3>Siddhi Vinayak +2 Science College, Odisha</h3><p>MPC, +2 CHSE</p></div><span class="sc">88%</span></div>
       <div class="ed" data-r><span class="mono yr">2019 to 2020</span><div><h3>D.A.V Public School, Odisha</h3><p>MPCC, SSC</p></div><span class="sc">80%</span></div>
     </div>
-    <div class="course" data-r><span class="mono">Course</span><span class="chip">Java Full Stack Developer, Destination Career, Bangalore</span></div>
+    <div class="course" data-r><span class="mono">Courses</span><span class="chip">Java Full Stack Developer, Destination Career, Bangalore</span><span class="chip">Drone Technology, Skyfi Labs (online)</span></div>
   </section>
 
   <section id="contact" style="padding-top:0">
     <div class="contact" data-r>
       <div>
-        <p class="mono">Start a project</p>
-        <h2 style="margin-top:1rem">Tell me what you <em>need built.</em></h2>
+        <p class="mono"><span data-m="hire">Contact</span><span data-m="work">Start a project</span></p>
+        <h2 style="margin-top:1rem"><span data-m="hire">Get in <em>touch.</em></span><span data-m="work">Tell me what you <em>need built.</em></span></h2>
         <div class="cl">
           <div class="cr"><span id="em">behurasandeep59@gmail.com</span><button class="cp" data-c="em" type="button">Copy</button></div>
           <div class="cr"><span id="ph">+91 98615 29980 (WhatsApp)</span><button class="cp" data-c="ph" type="button">Copy</button></div>
+          <div class="cr"><a href="https://github.com/SandeepBehura" target="_blank" rel="noopener">github.com/SandeepBehura</a></div>
         </div>
       </div>
-      <form class="brief" id="brief" autocomplete="off">
+      <div class="seek" data-m="hire">
+        <p class="mono">Reach me</p>
+        <p>Email or WhatsApp is the quickest way to reach me.</p>
+        <a class="btn" href="https://wa.me/919861529980" target="_blank" rel="noopener">Message on WhatsApp</a>
+      </div>
+      <form class="brief" id="brief" autocomplete="off" data-m="work">
         <label for="f-name">Your name<input id="f-name" type="text" placeholder="Name or business"></label>
         <label for="f-svc">What do you need
           <select id="f-svc">
@@ -492,47 +597,54 @@ footer{padding-bottom:40px;color:var(--muted);font-size:.85rem;display:flex;just
 <script>
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var body=document.body;
 
   // ticker
-  var words=["Websites","Landing pages","Java","React.js","Node.js","REST APIs","MySQL","MongoDB","Full stack apps","Redesigns","Python","Machine learning"];
+  var words=["Java","React.js","Node.js","REST APIs","MySQL","MongoDB","Python","Machine learning","Computer vision","Drones","ArduPilot","OpenCV","Robotics","Websites","Full stack apps"];
   var html='';for(var k=0;k<2;k++){words.forEach(function(w){html+='<span>'+w+'</span>'});}
   document.getElementById('tk').innerHTML=html;
 
-  // rotating phrase
-  var rot=document.getElementById('rot'),ph=["backends and APIs","databases that scale","React front ends","AI features"],pi=0;
-  if(!reduce){
+  // rotating phrases
+  function rotator(id,list){
+    var el=document.getElementById(id),i=0;
+    if(!el||reduce)return;
     setInterval(function(){
-      rot.style.transition='opacity .3s';rot.style.opacity=0;
-      setTimeout(function(){pi=(pi+1)%ph.length;rot.textContent=ph[pi];rot.style.opacity=1;},320);
+      if(el.offsetParent===null)return;
+      el.style.transition='opacity .3s';el.style.opacity=0;
+      setTimeout(function(){i=(i+1)%list.length;el.textContent=list[i];el.style.opacity=1;},320);
     },2600);
   }
+  rotator('rot',["Published researcher.","Hackathon runner-up.","Drone and robotics trainer.","Java full stack."]);
+  rotator('rot2',["backends and APIs","databases","React front ends","AI features"]);
 
-  // reveal on scroll, only for items below the first screen
-  var items=[].slice.call(document.querySelectorAll('[data-r]'));
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target);}});
-    },{threshold:.08});
-    items.forEach(function(el){
+  // reveal on scroll, only for visible items below the first screen
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target);}});
+  },{threshold:.08}):null;
+  function setupReveal(){
+    if(!io)return;
+    [].slice.call(document.querySelectorAll('[data-r]')).forEach(function(el){
+      if(el._r||el.offsetParent===null)return;
+      el._r=1;
       if(el.getBoundingClientRect().top>innerHeight*.95){
-        var sib=el.parentNode?[].indexOf.call(el.parentNode.children,el):0;
+        var sib=[].indexOf.call(el.parentNode.children,el);
         el.style.transitionDelay=Math.min(sib,6)*70+'ms';
         el.classList.add('pre');io.observe(el);
       }
     });
   }
 
-  // counter
+  // counters
   document.querySelectorAll('.ct').forEach(function(el){
     var to=+el.dataset.to;
-    if(!('IntersectionObserver' in window))return;
+    if(!io)return;
     var o=new IntersectionObserver(function(es){
       if(es[0].isIntersecting){o.disconnect();var t0=performance.now();
         (function f(t){var p=Math.min(1,(t-t0)/900);el.textContent=Math.round(to*p);if(p<1)requestAnimationFrame(f);})(t0);}
     });o.observe(el);
   });
 
-  // ---- scene canvas: particles regroup per section ----
+  // ---- scene canvas ----
   var cv=document.getElementById('scene'),cx=cv.getContext('2d');
   var W=0,H=0,N=0,dpr=1,P=[],scene=0,colA='#E8A317',colB='#0F6E7A';
   var seed=7;function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
@@ -540,7 +652,7 @@ footer{padding-bottom:40px;color:var(--muted);font-size:.85rem;display:flex;just
   var TAU=Math.PI*2;
   function target(s,i,t){
     var u=i/N,w=W,h=H,m=Math.min(w,h);
-    switch(s){
+    switch(s%10){
       case 0:return [R[i][0]*w+Math.sin(t*.0004+i)*26,R[i][1]*h+Math.cos(t*.0005+i*1.3)*26];
       case 1:var cols=12,rows=Math.ceil(N/cols);return [((i%cols)+.5)/cols*w,(Math.floor(i/cols)+.5)/rows*h];
       case 2:var per=Math.ceil(N/6);return [((i%per)+.5)/per*w,(Math.floor(i/per)+1)/7*h];
@@ -574,11 +686,11 @@ footer{padding-bottom:40px;color:var(--muted);font-size:.85rem;display:flex;just
     for(var a=0;a<N;a++){
       for(var b=a+1;b<N;b++){
         var dx=P[a].x-P[b].x,dy=P[a].y-P[b].y,d=dx*dx+dy*dy;
-        if(d<4900){cx.globalAlpha=(1-d/4900)*.28;cx.strokeStyle=colB;cx.beginPath();cx.moveTo(P[a].x,P[a].y);cx.lineTo(P[b].x,P[b].y);cx.stroke();}
+        if(d<4900){cx.globalAlpha=(1-d/4900)*.26;cx.strokeStyle=colB;cx.beginPath();cx.moveTo(P[a].x,P[a].y);cx.lineTo(P[b].x,P[b].y);cx.stroke();}
       }
     }
     for(var j=0;j<N;j++){
-      cx.globalAlpha=.7;cx.fillStyle=j%5===0?colA:colB;
+      cx.globalAlpha=.6;cx.fillStyle=j%5===0?colA:colB;
       cx.beginPath();cx.arc(P[j].x,P[j].y,j%5===0?3:2,0,TAU);cx.fill();
     }
     cx.globalAlpha=1;
@@ -589,31 +701,42 @@ footer{padding-bottom:40px;color:var(--muted);font-size:.85rem;display:flex;just
   addEventListener('resize',function(){size();colors();if(reduce)frame(0);});
 
   // ---- scroll linked ----
-  var bar=document.querySelector('.bar'),l2=document.getElementById('l2'),tl=document.getElementById('tl'),stp=document.getElementById('steps');
+  var bar=document.querySelector('.bar'),tl=document.getElementById('tl'),stp=document.getElementById('steps');
   var links=[].slice.call(document.querySelectorAll('#rail a'));
-  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
   var ticking=false;
-  function prog(el,at){var r=el.getBoundingClientRect();return Math.max(0,Math.min(1,(innerHeight*at-r.top)/Math.max(r.height,1)));}
+  function prog(el,at){if(el.offsetParent===null)return 0;var r=el.getBoundingClientRect();return Math.max(0,Math.min(1,(innerHeight*at-r.top)/Math.max(r.height,1)));}
   function upd(){
     ticking=false;
     var h=document.documentElement.scrollHeight-innerHeight,y=window.scrollY||0;
     bar.style.setProperty('--p',h>0?Math.min(1,y/h):0);
-    if(l2&&!reduce)l2.style.setProperty('--sx',Math.min(y*.22,140)+'px');
+    if(!reduce){var sx=Math.min(y*.22,120)+'px';document.getElementById('l2h').style.setProperty('--sx',sx);document.getElementById('l2w').style.setProperty('--sx',sx);}
     tl.style.setProperty('--d',prog(tl,.7));
     stp.style.setProperty('--d',prog(stp,.85));
-    var cur=0;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=i;});
-    links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+    var vis=links.filter(function(a){return !a.hasAttribute('data-m')||a.getAttribute('data-m')===body.dataset.mode;});
+    var cur=0;vis.forEach(function(a,i){var s=document.querySelector(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=i;});
+    links.forEach(function(a){a.classList.remove('on');});
+    if(vis[cur])vis[cur].classList.add('on');
     if(cur!==scene){scene=cur;colors();if(reduce)frame(0);}
   }
   addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(upd);}},{passive:true});
-  addEventListener('resize',upd);upd();
+  addEventListener('resize',upd);
+
+  // ---- audience switch ----
+  var bh=document.getElementById('m-hire'),bw=document.getElementById('m-work');
+  function setMode(m,fromUser){
+    body.dataset.mode=m;
+    bh.setAttribute('aria-selected',m==='hire');bw.setAttribute('aria-selected',m==='work');
+    try{if(fromUser)history.replaceState(null,'',m==='work'?'#freelance':'#hire');}catch(e){}
+    setupReveal();upd();
+  }
+  bh.addEventListener('click',function(){setMode('hire',true);});
+  bw.addEventListener('click',function(){setMode('work',true);});
+  var h0='';try{h0=(location.hash||'').toLowerCase();}catch(e){}
+  setMode(h0==='#freelance'?'work':'hire',false);
 
   // ---- contact ----
   document.querySelectorAll('.cp').forEach(function(b){
-    b.addEventListener('click',function(){
-      var node=document.getElementById(b.dataset.c);
-      copy(node.textContent,b,node);
-    });
+    b.addEventListener('click',function(){copy(document.getElementById(b.dataset.c).textContent,b,document.getElementById(b.dataset.c));});
   });
   function copy(txt,btn,node){
     var old=btn.textContent;
